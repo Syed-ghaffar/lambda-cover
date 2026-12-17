@@ -1,0 +1,3 @@
+overlap False cumulative checks 11
+overlap True cumulative checks 29
+Z3 5.5.0 all negations unsatisfiable, premises satisfiable

@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt,headsep=10mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz,fancyhdr,enumitem}
+\usepackage[explicit]{titlesec}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{163349}
+\definecolor{blue}{HTML}{135C7D}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{mist}{HTML}{EEF5F6}
+\definecolor{muted}{HTML}{506473}
+\hypersetup{linkcolor=blue,citecolor=teal,urlcolor=blue,pdftitle={Equal-Length λ-Cover Is W[1]-Hard on Binary Strings},pdfauthor={Syed Ahsan Ghaffar},pdfsubject={Preprint on the parameterized complexity of string covering},pdfkeywords={string algorithms, parameterized complexity, binary strings, lambda-cover}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\smcaps}[1]{{\sffamily\bfseries\fontsize{8.5}{10}\selectfont #1}}
+\fancyhead[L]{\color{muted}\smcaps{S. A. GHAFFAR}}
+\fancyhead[R]{\color{muted}\smcaps{EQUAL-LENGTH \(\lambda\)-COVER}}
+\fancyfoot[L]{\color{muted}\footnotesize\sffamily Preprint \quad v1.0.0 \quad 16 December 2026}
+\fancyfoot[R]{\color{blue}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\color{ink}\large\sffamily\bfseries}{\color{teal}\thesection}{.7em}{#1}
+\titleformat{\subsection}{\color{blue}\normalsize\sffamily\bfseries}{\thesubsection}{.6em}{#1}
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hard}{\ensuremath{\mathrm{W[1]}}}
+\newcommand{\fpt}{\ensuremath{\mathrm{FPT}}}
+\newcommand{\LC}{\ensuremath{\lambda}\textnormal{-Cover}}
+\newcommand{\frameletter}{\mathord{\#}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\capline}[1]{\par\smallskip{\small\color{muted}\noindent #1\par}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.6pt}
+\setlist{nosep,leftmargin=1.65em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000 \clubpenalty=9000
+\linespread{1.07}\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent\textcolor{teal}{\smcaps{STRING ALGORITHMS \quad / \quad PARAMETERIZED COMPLEXITY}}\hfill
+\textcolor{muted}{\smcaps{PREPRINT}}\par
+\noindent\textcolor{teal}{\rule{\linewidth}{1.15pt}}\par
+\vspace{9pt}
+{\noindent\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Equal-Length \(\boldsymbol{\lambda}\)-Cover Is W[1]-Hard\\on Binary Strings\par}
+\vspace{10pt}
+{\noindent\large\bfseries Syed Ahsan Ghaffar\par}
+{\noindent\sffamily\small Independent researcher \quad
+\href{mailto:syed.ghaffar@opsbreak.com}{syed.ghaffar@opsbreak.com}\par}
+\vspace{12pt}
+\noindent\textcolor{teal}{\smcaps{ABSTRACT}}\par
+\noindent Given a text of length \(n\) and a common word length \(k\), can occurrences of \(\lambda\) distinct words of length \(k\) cover every position? We prove that the problem is \hard-hard in \(\lambda\), even over a binary alphabet. Under the Exponential Time Hypothesis there is no \(f(\lambda)n^{o(\lambda/\log\lambda)}\)-time algorithm for any computable \(f\). A reduction from binary constraints uses two words with the same table marker at different offsets to encode a row. Tests on neighboring markers enforce consistency with the chosen variable values. The budget is tight, so the result holds for both exact and upper-bound budgets. We also prove hardness of finding the shortest common length over a growing alphabet. Lean checks the finite constraint reduction and the exact-cardinality result. We give separate arguments for the complexity bounds and the transfer to binary text.\par
+\smallskip
+\noindent{\small\textbf{Keywords}\quad string covering, parameterized hardness, binary alphabet, formal verification}
+\section{The parameterized question}
+A dictionary pays for a word once, however often it occurs. A length-\(k\) \(\lambda\)-cover of a text \(T\) is a set of \(\lambda\) distinct length-\(k\) factors of \(T\) whose occurrences together cover \(T\). Occurrences may overlap. We number positions from zero. A start \(s\) is legal when \(0\le s\le n-k\), and it covers the integer interval \([s,s+k-1]\).
+
+Radoszewski and Straszyński~\cite{esa} ask whether the general equal-length problem is fixed-parameter tractable in \(\lambda\). We study the decision problem with \(k\) supplied as part of the input. Earlier NP-hardness~\cite{cole} leaves this parameterization open. The two-word problem allowing unequal lengths~\cite{boneh} has a different search space.
+
+\begin{theorem}\label{th:main}
+For \(1\le k\le n\), deciding whether a binary text has a length-\(k\) cover by exactly \(\lambda\) distinct words, or by at most \(\lambda\), is \hard-hard in \(\lambda\). Under ETH, neither version admits time \(f(\lambda)n^{o(\lambda/\log\lambda)}\) for any computable \(f\).
+\end{theorem}
+Thus an FPT algorithm would imply \(\fpt=\hard\). For constant \(k\), branching at an uncovered position instead gives at most \(k\) choices per level and depth at most \(\lambda\). For the exact version, also check that the text contains at least \(\lambda\) distinct factors of that length, so a smaller solution can be extended. Our reduction requires growing \(k\).
+\newpage
+\section{Encoding a system of constraints}
+Take \(r\) variables with values in \(\{0,\ldots,N-1\}\), \(N\ge1\), and \(q\) constraints. Each constraint lists allowed ordered pairs for two variables. There are \(m_e\) rows in table \(e\), numbered from zero, with \(1\le m_e\le M\). Assume \(M\ge1\). An assignment is feasible if the endpoint values appear together in a row of every table.
+
+Use a filler \(0\), a frame symbol \(\frameletter\), four guard symbols \(P,Q,P',Q'\), a marker \(B_u\) per variable and a marker \(A_e\) per table. All symbols are different. Suppress subscripts when the choice is clear. Set
+\[
+ t=2NM,\qquad h=4t,\qquad k=h+1,\qquad D=2t+N,\qquad
+ b=6+r+2q.
+\]
+A \emph{solo word} for a marker \(X\) has the form \(0^xX0^{h-x}\). The shift \(x\) is the marker's offset, so an occurrence at marker position \(p\) starts at \(p-x\).
+
+\subsection{Encoding values and rows by shifts}
+A variable value \(w\) uses shift \(2t+w\). A table row \(j\) uses both shifts
+\[
+ L_j=t+2Nj,\qquad H_j=L_j+D.
+\]
+The low shifts lie in \([t,2t-2N]\) and the high shifts in \([3t+N,4t-N]\). Successive low shifts differ by \(2N\), more than the spread of the variable values. This spacing lets a test depend on the value of a variable only when a particular row is chosen.
+
+\begin{center}
+\begin{tikzpicture}[x=0.37cm,y=0.66cm,font=\small]
+\draw[muted] (0,0)--(32,0);
+\foreach \x in {0,8,12,16,26,30,32}{\draw[muted] (\x,.10)--(\x,-.10) node[below]{\scriptsize\x};}
+\draw[very thick,teal] (16,.1)--(17,.1);
+\draw[teal] (17,.13)--(18,.7) node[right,teal]{\scriptsize value 1 at 17};
+\foreach \lo/\hi/\y/\j in {8/26/2.5/0,12/30/1.55/1}{
+\draw[blue,thick] (\lo,\y)--(\hi,\y);
+\fill[blue] (\lo,\y) circle(2pt) (\hi,\y) circle(2pt);
+\node[anchor=east,blue] at (\lo-.35,\y){row \j};
+\node[fill=white,inner sep=2pt,text=blue] at ({(\lo+\hi)/2},\y){\scriptsize \(D=18\)};
+\draw[muted!55,densely dashed] (\lo,\y)--(\lo,.18) (\hi,\y)--(\hi,.18);}
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 1.} With \(N=M=2\), each horizontal segment joins the two shifts of one table row. The variable marker can occupy offset 16 or 17. The axis measures offsets inside a word.}
+
+\subsection{Putting independent tests into one text}
+A test core starts and ends at its outermost markers. A distance \(d\) between markers means \(d-1\) intervening zeros. For cores \(C_1,\ldots,C_s\) form the literal concatenation
+\[
+ T=(\frameletter 0^h)\ \prod_{i=1}^s
+       (\frameletter 0^h C_i 0^h\frameletter)\ (0^h\frameletter).
+\]
+The product denotes concatenation in order. Keep both frame symbols at a join. The first and last positions force the two frame words of shifts \(0\) and \(h\). They cover every margin. A length-\(k\) factor touching a core cannot reach a frame symbol. Every local length-\(k\) occurrence meeting the core, with zeros outside the core, fits in the padded block. Thus covering all cores locally with a single dictionary containing the frame words is equivalent to covering the full text.
+\newpage
+\section{Forcing the dictionary}
+Begin with a single-marker test for every guard, variable and table. For each table marker \(A\), also include two cores with markers \(A,A\), one at distance \(k-D\) and one at distance \(k+D\). We call these the close and long tests. No restriction on dictionary contents is imposed in advance.
+
+\begin{lemma}[Bridging a gap]\label{lem:pair}
+Suppose all dictionary words are solo. A two-marker core at positions \(0,d\) is covered exactly when some available left and right shifts \(x,y\) satisfy
+\begin{equation}\label{eq:gap}
+ h-x<d,\qquad y<d,\qquad d+x\le k+y .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first two inequalities keep each occurrence clear of the other marker. The intervals \([-x,h-x]\) and \([d-y,d+h-y]\) meet or are consecutive precisely under the third inequality. For necessity choose the valid left occurrence reaching furthest right and the valid right occurrence reaching furthest left. Every solo occurrence meeting the core contains one of these markers. If these two leave a gap, no other occurrence can fill it.
+\end{proof}
+
+\begin{lemma}[Tight budget]\label{lem:normal}
+Any cover using at most \(b\) words uses exactly \(b\) distinct solo words. Besides the two frames it has one shift per guard and variable, and two per table. For a table these shifts are \(x<y\) with \(y=x+D\).
+\end{lemma}
+\begin{proof}
+A single-marker test forces a solo word for its marker. In the close test let \(d=k-D\). Then \(d>0\) and \(2d\le h\). The same solo shift cannot serve both markers. It would need \(x\ge k-d\) on the left and \(x<d\) on the right. A second word containing \(A\) is therefore essential. It may initially appear possible to use a word containing two copies of \(A\). Either way, the extra word contains no other nonzero symbol, so these requirements are disjoint across tables.
+
+Together the tests require at least \(2+4+r+2q=b\) distinct words. There is no room for an all-zero word. In the long test, position \(D\) is distance \(k\) from the right marker, and position \(k\) is distance \(k\) from the left marker. Covering them forces solo shifts \(x\le h-D\) and \(y\ge D\), respectively. Since \(2D>h\), these are different. This accounts for every word.
+
+In the long test the best possible bridge uses \(x\) on the left and \(y\) on the right, whence \(k+D+x\le k+y\). In the close test only \(y\) fits on the left and only \(x\) on the right. It follows that \(k-D+y\le k+x\). Combining the inequalities gives the claimed separation.
+\end{proof}
+
+Conversely, for \(0\le x\le h-D\) the two shifts \(x,x+D\) bridge both tests. In the long test the first interval ends one position before the second starts. In the close test their order reverses and the same adjacency holds. Both choices satisfy the exclusion inequalities in~\eqref{eq:gap}.
+
+\begin{center}
+\begin{tikzpicture}[x=0.17cm,y=.63cm,font=\scriptsize\sffamily]
+\foreach \y/\a/\b/\name in {1.3/26/41/Close,0/8/59/Long}{
+\node[anchor=east,text=ink] at (-1,\y){\name};
+\fill[blue!10] (0,\y-.34) rectangle (33,\y+.34);
+\fill[teal!12] (33,\y-.34) rectangle (66,\y+.34);
+\draw[blue] (0,\y-.34) rectangle (33,\y+.34);
+\draw[teal] (33,\y-.34) rectangle (66,\y+.34);
+\node[text=blue] at (\a+.5,\y){\(\boldsymbol{A}\)};
+\node[text=teal] at (\b+.5,\y){\(\boldsymbol{A}\)};
+\draw[muted] (\a+.5,\y+.39) -- (\a+.5,\y+.63) -- (\b+.5,\y+.63) -- (\b+.5,\y+.39);
+\node[fill=white,text=ink,inner sep=1pt] at ({(\a+\b)/2+.5},\y+.63){\pgfmathtruncatemacro{\gapvalue}{\b-\a}\gapvalue};}
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 2.} Each box is a 33-letter word. Shifts 26 and 8 bridge a marker distance of 15. In reverse order the same shifts bridge a distance of 51.}
+\newpage
+\section{Selecting a row and enforcing its entries}
+\subsection{Interval tests}
+For an integer interval \([l,u]\subseteq[0,h]\), put three markers \(P,X,Q\) in a core with consecutive distances \(u+1\) and \(k-l\). The guards may also be the primed pair. By Lemma~\ref{lem:normal}, the word covering \(X\) must avoid its neighbors, so its shift \(z\) satisfies \(l\le z\le u\). Conversely let \(e=u-l\). Any such \(z\) covers the core together with guard shifts \(p,p'\) satisfying
+\begin{equation}\label{eq:guards}
+ h-u\le p\le h-e,\qquad e\le p'\le h-l .
+\end{equation}
+Indeed, the outer bounds prevent the guards from reaching \(X\). For the left bridge use \(u+1+p\le k+l\le k+z\), and for the right bridge use \(k-l+z\le k+e\le k+p'\).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Marker & Required interval & Guard shifts for a witness\\
+\midrule
+Variable \(B\) & \([2t,2t+N-1]\) & \(3t,\ t-N\)\\
+Table \(A\) & \([L_0,L_{m-1}]\) & \(3t,\ t-N\)\\
+Table \(A\) & \([H_0,H_{m-1}]\) & \(3t,\ t-N\)\\
+Table \(A\), \(0\le i<m-1\) & \([L_{i+1},H_i]\) & \(2t-N,\ 2t+N\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{\textbf{Table 1.} Add every applicable test. Use \(P,Q\) in the first three rows and \(P',Q'\) in the last. A table has \(m\) rows. The indicated shifts suffice for all tests sharing the same guards.}
+
+The first three interval widths are at most \(N-1\) or \(t-2N\), and the last width is \(2t-N\). Substitution in~\eqref{eq:guards} verifies the displayed choices using \(t\ge2N\). Thus a variable shift is \(2t+w\) for a unique admissible value \(w\). For a table the first two table intervals are disjoint, hence the lower and upper shift lie in their respective ranges. For each adjacent pair of rows the final test requires \(x\ge L_{i+1}\) or \(x+D\le H_i\), equivalently \(x\le L_i\) in the second case. This removes every integer strictly between successive grid points. The surviving shifts are \(L_j,H_j\) for exactly one \(j\). Every such pair passes the interval tests.
+
+\subsection{Two tests for each endpoint}
+For row \(i\) and one of its endpoints let \(v\) be the entry and let \(B\) be the associated variable marker. Write \(\ell=L_i\). Add the following ordered pairs of markers, once for each endpoint of every row.
+\begin{align*}
+ A,\ B &\qquad d_1=k-s, & s&=\ell+N-v,\\
+ B,\ A &\qquad d_2=1+R, & R&=2t+\ell-v.
+\end{align*}
+The change of order will turn a lower bound on the variable into an upper bound. The construction now specifies the entire text.
+\newpage
+\begin{lemma}[Conditional equality]\label{lem:imp}
+If the table selects row \(j\) and the variable has value \(w\), both endpoint tests for row \(i\) pass precisely when \(j\ne i\) or \(w=v\).
+\end{lemma}
+\begin{proof}
+Write \(z=2t+w\). In the first test \(z<k-s\), since \(s\le 2t-N\) and \(z\le 2t+N-1\). Among the table shifts choose the smallest \(a\ge s\). Equation~\eqref{eq:gap} requires \(z\ge a-s\). If \(j>i\), then \(L_j\ge s\) and the inequality holds since \(L_j<2t\). If \(j\le i\), only \(H_j\) fits, and the inequality becomes
+\[
+ z\ge 2t+v+2N(j-i).
+\]
+This is automatic for \(j<i\), and for \(j=i\) it says \(w\ge v\).
+
+In the reverse test the variable fits on the left because \(h-z\le 2t<1+R\). Choose the largest table shift \(a\le R\). A low shift always fits since \(L_j<2t\le R\). A high shift fits exactly when \(j<i\), as \(H_j-R=2N(j-i)+N+v\) and \(N+v<2N\). In that case \(z\le a+h-R\) follows from \(z<H_j\) and \(R\le h\). Otherwise the bridge requires
+\[
+ z\le L_j+h-R=2t+v+2N(j-i).
+\]
+This holds for \(j>i\), and for \(j=i\) it requires \(w\le v\).
+\end{proof}
+
+\begin{prop}[Equivalence and exact cardinality]\label{prop:exact}
+The constraint system has a feasible assignment if and only if the text has a cover by exactly \(b\) distinct length-\(k\) factors. No dictionary of fewer than \(b\) words covers the text.
+\end{prop}
+\begin{proof}
+Given a feasible assignment, choose one compatible row per table, the associated shifts, the guards in Table~1 and both frames. The preceding tests all pass. Conversely a cover at budget \(b\) has the form of Lemma~\ref{lem:normal}. Each variable has a single value throughout the text. Lemma~\ref{lem:imp} forces both entries in the selected row to agree with those values. This solves every constraint.
+
+For the exact-set claim, start even with a list of at most \(b\) arbitrary words. Discard words with no occurrence in the text and erase redundant copies. Neither step loses any covered position. A shorter list would contradict Lemma~\ref{lem:normal}. The remaining words therefore form a set of exactly \(b\) occurring factors. Listing such a set once gives the reverse conversion.
+\end{proof}
+
+\noindent\textbf{Example.} Take two variables over \(\{0,1\}\) with rows \((1,1),(0,0)\) in that order. Figure~1 gives \(k=33\) and \(b=10\). Choosing row zero gives shifts \(8,26\). For each endpoint, \(s=9\) and \(R=23\), so \(z\ge26-9=17\) and \(z\le8+32-23=17\). Thus both variables equal one. The unselected row allows both 16 and 17. The full text contains 1,992 symbols.
+
+For comparison, choosing row one gives shifts \(12,30\) and forces both variable shifts to 16. Adding a second table allowing only \((0,1)\) and \((1,0)\) makes the instance infeasible. Each table alone admits two assignments, but the shared variable markers cannot encode opposite values in one table and equal values in the other. The file \texttt{supplement/conflict.json} gives this pair of constraints.
+\newpage
+\section{Binary encoding without alignment assumptions}
+An alphabet reduction must handle factors that start at arbitrary bits. For an alphabet of size \(\sigma\), give each symbol \(c\) a distinct \(a\)-bit name, where \(a=\max(1,\lceil\log_2\sigma\rceil)\). Let \(P_c\) be that name with a zero after every bit. Encode \(c\) by a cell of \(L=8+4a\) bits as follows.
+\[
+ \underbrace{\mathtt{1110}\ P_c}_{L/2}
+ \ \underbrace{\mathtt{0000}\ P_c}_{L/2}.
+\]
+Concatenate the cells in text order and replace width \(k\) by \(kL\).
+
+\begin{lemma}[Rounding starts]\label{lem:round}
+For \(k\ge2\), the source and binary texts have the same minimum dictionary size at their respective widths.
+\end{lemma}
+\begin{proof}
+The only occurrences of \(\mathtt{111}\) begin at cell boundaries. Both payloads end in zero, and the interleaving prevents an internal run of three ones. A length-\(kL\) factor contains a complete marker, since its first boundary is at most \(L-1\) bits from its start and \(k\ge2\). Hence equal factors start at the same phase modulo \(L\).
+
+For a start \(z=qL+u\), \(0\le u<L\), round to \(q\) when \(u\le L/2\), and to \(q+1\) otherwise. In the first case the factor contains the complete second halves of the \(k\) cells beginning at cell \(q\). In the second case it contains the first halves of the \(k\) cells beginning at \(q+1\). In both cases the visible payloads determine the \(k\) source symbols at the rounded start. Equal binary factors therefore round to equal source factors.
+
+A sorted list of starts covers a text precisely when it includes both endpoints and the gap between consecutive starts is at most the word length. The rounding map
+\[
+ \rho(z)=\left\lfloor\frac{z+L/2-1}{L}\right\rfloor
+\]
+is monotone and satisfies \(\rho(z+kL)=\rho(z)+k\). It maps \(0\) and \((n-k)L\) to \(0\) and \(n-k\). Rounding all covering starts and deleting duplicates preserves coverage without increasing the number of distinct words. Conversely multiply each source start by \(L\). Equal source words give equal binary words, and these aligned starts cover the encoding.
+\end{proof}
+
+The construction has \(k=8NM+1\ge9\), so the marker hypothesis always holds. By Proposition~\ref{prop:exact}, a feasible source instance has optimum \(b\), and an infeasible instance has optimum greater than \(b\). Lemma~\ref{lem:round} preserves that distinction. This argument needs no general correspondence between dictionaries of the same nonminimal cardinality.
+
+\subsection{Why both copies of the payload matter}
+A factor starting late in a cell may miss its first payload entirely. It can still expose a full payload from each of the next \(k\) cells. A factor starting early may miss most of its final partial cell. The repeated payload lets the same projection rule work in both cases, including the midpoint tie.
+\newpage
+\section{Parameter growth and the ETH bound}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We use Partitioned Subgraph Isomorphism with a 3-regular pattern. By Theorem~12 of Kowalska and Pilipczuk~\cite{stacs}, citing Marx~\cite{marx}, this problem is \hard-hard in the number \(r\) of pattern vertices. Under the Exponential Time Hypothesis (ETH) there is no algorithm of running time \(f(r)V^{o(r/\log r)}\) for any computable \(f\), where the host has \(V\) vertices.
+
+The host vertices are colored by the pattern vertices. The task is to choose one host vertex per color so every pattern edge maps to a host edge. Make a variable for every color class. For each pattern edge form a table of allowed pairs by listing the host edges between its endpoint classes, ordered by the chosen endpoint order. The colors ensure injectivity. Extra edges are permitted.
+
+Handle an empty pattern directly by returning a yes-instance. A missing class or empty required edge table gives a fixed no-instance, for example text \(01\), width one and budget one. Otherwise index each class starting at zero and pad smaller classes up to the maximum size \(N\) with choices absent from every incident table. Every pattern vertex has positive degree, so padding creates no solution. A feasible assignment is now precisely a color-respecting embedding.
+
+With duplicate pairs removed, \(N\le V\) and \(M\le V^2\). The degree sum gives
+\[
+ q=3r/2,\qquad \lambda=b=6+r+2q=6+4r .
+\]
+There are \(O(1+r+qM)\) tests of length \(O(k)\). The resulting length is \(O((1+r+qM)NM)=O(V^6)\) since \(r\le V\). The alphabet contains \(6+r+q\) symbols. Thus the binary text has length \(n=O(V^6\log(V+1))\) and can be written in polynomial time.
+
+Proposition~\ref{prop:exact} and Lemma~\ref{lem:round} give equivalence for both budgets. The parameter is linear in \(r\). Since \(\log n=O(\log V)\) and \(\lambda/\log\lambda=\Theta(r/\log r)\), a running time \(f(\lambda)n^{o(\lambda/\log\lambda)}\) would give \(f'(r)V^{o(r/\log r)}\), contradicting the cited ETH bound.
+\end{proof}
+
+\begin{corollary}[Shortest common length]\label{cor:short}
+Over a growing alphabet, testing whether a cover has common length at most a given threshold is \hard-hard in the word budget, for both budget conventions.
+\end{corollary}
+\begin{proof}
+Insert \(b+1\) additional framed cores before the suffix. Each new core consists of two fresh, globally unique symbols at distance \(k-1\). Set the budget to \(2b+1\) and the threshold to \(k\). At width \(k\) each pair can be covered by one word, and each pair costs at least one distinct word. No word touching a fresh symbol can help an original core or replace an endpoint word. The original cores therefore still require a solution within \(b\) words. At any shorter width a factor reaches at most one fresh symbol, so at least \(2b+2\) words are necessary. The new parameter is linear in \(b\).
+\end{proof}
+\newpage
+\section{Formalization and reproducibility}
+The accompanying source separates the finite reduction from the asymptotic argument. In Lean~4.21.0, a block has a finite length and an integer-indexed symbol function. A word has offsets \(0,\ldots,h\). The global predicate requires a valid start and a matching dictionary word at every covered position. The local test predicate allows zeros outside a core. The frame lemma establishes when the two descriptions agree.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.55\linewidth}@{}}
+\toprule
+Lean declaration & Mathematical content\\
+\midrule
+\texttt{EqualCover.Input.answer} & A dictionary within budget exists precisely for feasible constraint tables.\\[3pt]
+\texttt{EqualCover.Input.tight} & No smaller dictionary covers a constructed text.\\[3pt]
+\texttt{EqualCover.Input.exact\_answer} & A list of exactly \(b\) pairwise distinct occurring factors covers the text if and only if a solution exists.\\[3pt]
+\texttt{CellCode.recover},\newline \texttt{near\_keeps\_gap},\newline \texttt{monotone\_round} & Equal binary factors recover equal payloads, and rounding preserves order and the gap bound.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{\textbf{Table 2.} The third row is proved in \texttt{supplement/Exact.lean}. The final row uses the \texttt{CellCode} namespace. The graph reduction, asymptotic estimates, shortest-length construction and composition of the binary argument are proved in the text.}
+
+\subsection{Computational cross-checks}
+The source suite compares a raw-text solver with enumeration on 8,194 text--width pairs. It checks 355 feasible and 119 infeasible reductions and 185,250 row implications. The Lean and Python constructions agree on every symbol of the example after Lemma~\ref{lem:imp}.
+
+A second implementation uses one Boolean variable for each distinct factor and a cardinality bound. It adds a clause for a position by listing the factors that cover it. Starting with a subset of positions, it either proves infeasibility or adds clauses for uncovered positions until all are covered. Its decisions agree with direct enumeration of source assignments in 52 cases, including cubic patterns, binary encodings and length guards. It rejects the smaller budget in all 36 feasible cases and rejects all 64 shorter widths tested. Separately, Z3 checks 29 arithmetic implications, including those for an auxiliary cached-index variant. The supplement includes that variant's code and test data separately from Theorem~\ref{th:main}.
+
+\subsection{Scope}
+The parameter counts distinct words, irrespective of the number of occurrences. The result does not bound the delay of an output-sensitive enumeration algorithm. The shortest-length construction uses fresh symbols. The binary argument preserves a prescribed width after scaling and makes no claim about shorter unaligned widths.
+\newpage
+\section*{Research contributions and use of generative tools}
+Syed Ahsan Ghaffar initiated and directed the research project on efficient document indexing and requested investigation and verification of the resulting string-cover problem. OpenAI Codex agents developed the mathematical construction and proof arguments, wrote the Lean and Python code, ran the computational checks, searched the literature and prepared the manuscript and figures. The supplementary exact-cardinality proof, binary checks, SAT comparison and arithmetic checks also used these tools. The reported counts come from executions of the included programs. The author is responsible for the claims and attribution in this preprint.
+
+\section*{Availability}
+The source distribution includes the manuscript, its typesetting source, the finite reduction, the Lean proofs, the verification scripts and their recorded outputs. The top-level \texttt{README.md} specifies the commands and versions. The worked example runs with Python alone. Checking the formalization requires Lean~4.21.0. The additional experiments use Python-SAT with CaDiCaL and the Z3 solver.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{7pt}
+\bibitem{boneh} Itai Boneh, Shay Golan and Arseny Shur.
+String 2-Covers with No Length Restrictions.
+In \emph{32nd Annual European Symposium on Algorithms (ESA 2024)},
+LIPIcs 308, article 31, 2024. \doi{10.4230/LIPIcs.ESA.2024.31}.
+
+\bibitem{cole} R. Cole, C. S. Iliopoulos, M. Mohamed, W. F. Smyth and L. Yang.
+The Complexity of the Minimum \(k\)-Cover Problem.
+\emph{Journal of Automata, Languages and Combinatorics}, 10(5--6), 641--653, 2005.
+\doi{10.25596/jalc-2005-641}.
+
+\bibitem{stacs} Katarzyna Kowalska and Michał Pilipczuk.
+Parameterized and Approximation Algorithms for Coverings Points with Segments in the Plane.
+In \emph{41st International Symposium on Theoretical Aspects of Computer Science (STACS 2024)}, LIPIcs 289, article 47, 2024. \doi{10.4230/LIPIcs.STACS.2024.47}.
+
+\bibitem{marx} Dániel Marx.
+Can You Beat Treewidth?
+\emph{Theory of Computing}, 6(1), 85--112, 2010.
+\doi{10.4086/toc.2010.v006a005}.
+
+\bibitem{esa} Jakub Radoszewski and Juliusz Straszyński.
+Efficient Computation of 2-Covers of a String.
+In \emph{28th Annual European Symposium on Algorithms (ESA 2020)},
+LIPIcs 173, article 77, 2020. \doi{10.4230/LIPIcs.ESA.2020.77}.
+\end{thebibliography}
+\vfill
+\noindent\textcolor{teal}{\rule{\linewidth}{.55pt}}\par
+\noindent{\footnotesize\sffamily © 2026 Syed Ahsan Ghaffar \quad
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}}
+\end{document}
+

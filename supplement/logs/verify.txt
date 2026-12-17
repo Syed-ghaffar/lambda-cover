@@ -1,0 +1,72 @@
+23 files match the included manifest.
+small_oracle
+geometry
+sets
+harder
+graphs
+{'binary_no': 1, 'binary_nodes': 63, 'binary_starts': 38810, 'binary_yes': 1, 'clique_assignments': 600, 'clique_instances': 189, 'direct_witnesses': 504, 'guard_intervals': 918, 'one_percent': 9, 'ordinary_no': 119, 'ordinary_nodes': 27914, 'ordinary_starts': 2259289, 'ordinary_yes': 355, 'raw_oracle_pairs': 8194, 'rejected_smaller': 356, 'row_implications': 185250, 'shift_pairs': 588828, 'shorter_widths': 24, 'unaligned_bit_starts': 38810}
+test_solver
+test_starts
+test_geometry
+test_core
+test_raw
+test_bits
+test_long
+{'appended': 10823, 'bit_layouts': 4, 'bit_starts': 390864, 'clause_sets': 6128, 'comparisons': 148225, 'final_rows': 19891, 'grid_offsets': 5050, 'guard_shifts': 153825, 'new_distinct': 10, 'new_length': 3178855, 'old_length': 3168032, 'old_rows': 19800, 'overlap_oracles': 33780, 'raw_no': 4, 'raw_nodes': 683, 'raw_starts': 38738, 'raw_yes': 8, 'row_cap': 20066, 'tables': 472, 'witnesses': 504}
+Width 192, exact count 10 fresh words. Portable applications use stored results.
+Lean (version 4.21.0, x86_64-w64-windows-gnu, commit 6741444a63ee, Release)
+Blocks 1 declarations.
+Markers 6 declarations.
+Slots 3 declarations.
+Choices 4 declarations.
+Reduction 3 declarations.
+Input 2 declarations.
+Append 6 declarations.
+Example 1992 of 1992 characters agree.
+Selected checks complete.
+Checking Blocks
+'EqualCover.put_together' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Markers
+'EqualCover.second_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.take_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.use_pair' depends on axioms: [propext, Quot.sound]
+'EqualCover.take_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.use_three' depends on axioms: [propext, Quot.sound]
+Checking Slots
+'EqualCover.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.build_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.force_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Choices
+'EqualCover.same_span' depends on axioms: [propext, Quot.sound]
+'EqualCover.implication' depends on axioms: [propext, Quot.sound]
+'EqualCover.Tables.assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.Tables.choose_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction
+'EqualCover.Tables.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.Tables.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.Tables.no_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Input
+'EqualCover.Input.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualCover.Input.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exact
+'EqualCover.Input.exact_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Binary
+Checking Phase
+Checking Inspect
+CellCode.recover {a q q' u v k : Nat} {X Y : CellCode.Source} (hu : u < CellCode.size a) (hv : v < CellCode.size a)
+  (hk : 2 ≤ k)
+  (same :
+    CellCode.EqualAt (CellCode.pack a X) (CellCode.pack a Y) (CellCode.address a q u) (CellCode.address a q' v)
+      (CellCode.size a * k)) :
+  u = v ∧
+    ∀ (i : Nat), i < k → ∀ (j : Nat), j < a → (X (CellCode.rounded a q u + i) j ↔ Y (CellCode.rounded a q' v + i) j)
+CellCode.near_keeps_gap {a q v u t k : Nat} (hu : u < CellCode.size a) (hv : v < CellCode.size a)
+  (gap : CellCode.address a t v ≤ CellCode.address a q u + CellCode.size a * k) :
+  CellCode.rounded a t v ≤ CellCode.rounded a q u + k
+CellCode.monotone_round {a q v u t : Nat} (hu : u < CellCode.size a) (hv : v < CellCode.size a)
+  (le : CellCode.address a q u ≤ CellCode.address a t v) : CellCode.rounded a q u ≤ CellCode.rounded a t v
+'CellCode.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellCode.near_keeps_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellCode.monotone_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rebuild complete

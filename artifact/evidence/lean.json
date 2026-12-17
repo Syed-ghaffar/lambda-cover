@@ -1,0 +1,69 @@
+{
+  "Append": {
+    "axioms": [
+      "'Prefix.Cut.old_valid' depends on axioms: [propext, Quot.sound]",
+      "'Prefix.Cut.unique_cache' depends on axioms: [propext, Quot.sound]",
+      "'Prefix.Cut.lower' depends on axioms: [propext, Quot.sound]",
+      "'Prefix.Cut.upper' depends on axioms: [propext, Quot.sound]",
+      "'Prefix.Cut.small_edit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Prefix.Cut.row_bound' depends on axioms: [propext, Quot.sound]"
+    ],
+    "source": "0280a85152b14b8cd8de1d3bcca515ce8dcc02e95e16b13ab55824b36122972f"
+  },
+  "Blocks": {
+    "axioms": [
+      "'EqualCover.put_together' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source": "eb55239eee864e66d7ecf34589d682cf8deb9f483ed2fd2ac87f2789336ea0bf"
+  },
+  "Choices": {
+    "axioms": [
+      "'EqualCover.same_span' depends on axioms: [propext, Quot.sound]",
+      "'EqualCover.implication' depends on axioms: [propext, Quot.sound]",
+      "'EqualCover.Tables.assignments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.Tables.choose_book' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source": "22a9a8efb763203ace163b147dfa40894d9d95c6865d57f06e929ccb6ecbd44d"
+  },
+  "Example": {
+    "budget": 10,
+    "length": 1992,
+    "source": "ce09f23a116e7fa44d28c46be0043cdda64f91673f60e3ca999a3fe2e44ed80a",
+    "symbols": "93541482f2d2586df4098a47c7a7da09b679b23ed6577374f1e0e4e6aecc1932",
+    "width": 33
+  },
+  "Input": {
+    "axioms": [
+      "'EqualCover.Input.answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.Input.tight' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source": "eeaa9b95ca9bb43fa6ee38c5045a290b4b8dfbaeab7436de594c5594b3896f5c"
+  },
+  "Markers": {
+    "axioms": [
+      "'EqualCover.second_word' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.distant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.take_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.use_pair' depends on axioms: [propext, Quot.sound]",
+      "'EqualCover.take_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.use_three' depends on axioms: [propext, Quot.sound]"
+    ],
+    "source": "bb398bf03802cc75dd885203ee1221835f7df79bc4b71ce305ff05a227d0304e"
+  },
+  "Reduction": {
+    "axioms": [
+      "'EqualCover.Tables.decode' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.Tables.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.Tables.no_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source": "76acdbe9453807fbcf112160230353b268a98101f74fe4d75706b53f064545ae"
+  },
+  "Slots": {
+    "axioms": [
+      "'EqualCover.paid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.build_book' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EqualCover.force_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source": "ffaf090d199f0bcdc56b607fa03d8ed85e77239270abe15529f8a699f3616e92"
+  }
+}

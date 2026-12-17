@@ -1,0 +1,128 @@
+{
+  "appended": 10823,
+  "apps": {
+    "compare-edits.pyz": "da891a7612352db09ac9e2584d7abea2f9905b192d457c942df062eae258ec5d",
+    "verify-work.pyz": "045fedc0cfaed52ba3a3007cfcf3d430d679e10c014c6aaefe7ceed356ee0645"
+  },
+  "candidates": 3178664,
+  "groups": 1291,
+  "known": {
+    "cap": 20066,
+    "distinct": 10,
+    "exact": false,
+    "files": 1,
+    "fresh_positions": 91,
+    "integer_checks": {
+      "prices": 1
+    },
+    "lower": 9,
+    "minimum_rows": 19868,
+    "old_positions": 19800,
+    "overlap": 32,
+    "possible_saving": 1,
+    "rows": 19891,
+    "width": 192
+  },
+  "prior": 3168032,
+  "report": {
+    "allowed": {
+      "check": {
+        "cap": 20066,
+        "distinct": 19,
+        "exact": false,
+        "files": 1,
+        "fresh_positions": 78,
+        "integer_checks": {
+          "prices": 1
+        },
+        "lower": 9,
+        "minimum_rows": 19868,
+        "old_positions": 19800,
+        "overlap": 32,
+        "possible_saving": 10,
+        "rows": 19878,
+        "width": 192
+      },
+      "methods": {
+        "distinct": {
+          "distinct": 19,
+          "old_hits": 19800,
+          "rows": 19878
+        },
+        "front": {
+          "distinct": 62,
+          "old_hits": 19800,
+          "rows": 19868
+        },
+        "greedy": {
+          "distinct": 62,
+          "old_hits": 19800,
+          "rows": 19868
+        },
+        "positions": {
+          "distinct": 67,
+          "old_hits": 19800,
+          "rows": 19868
+        }
+      },
+      "selected": "distinct"
+    },
+    "before_rows": 19800,
+    "extra_allowed": 198,
+    "files": {
+      "added": 0,
+      "common": 1,
+      "removed": 0,
+      "skipped": 0
+    },
+    "format": "compare-edits-v1",
+    "minimum": {
+      "check": {
+        "cap": 19868,
+        "distinct": 62,
+        "exact": false,
+        "files": 1,
+        "fresh_positions": 68,
+        "integer_checks": {
+          "prices": 1
+        },
+        "lower": 13,
+        "minimum_rows": 19868,
+        "old_positions": 19800,
+        "overlap": 32,
+        "possible_saving": 49,
+        "rows": 19868,
+        "width": 192
+      },
+      "methods": {
+        "distinct": {
+          "distinct": 65,
+          "old_hits": 19800,
+          "rows": 19868
+        },
+        "front": {
+          "distinct": 62,
+          "old_hits": 19800,
+          "rows": 19868
+        },
+        "greedy": {
+          "distinct": 62,
+          "old_hits": 19800,
+          "rows": 19868
+        },
+        "positions": {
+          "distinct": 67,
+          "old_hits": 19800,
+          "rows": 19868
+        }
+      },
+      "selected": "front"
+    },
+    "saving_vs_front": 43,
+    "savings_due_to_storage": [
+      0,
+      53
+    ],
+    "source": "user token IDs"
+  }
+}

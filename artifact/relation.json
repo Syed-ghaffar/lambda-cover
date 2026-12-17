@@ -1,0 +1,7 @@
+{
+  "size": 2,
+  "variables": 2,
+  "relations": [
+    {"u": 0, "v": 1, "rows": [[1, 1], [0, 0]]}
+  ]
+}

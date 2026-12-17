@@ -1,0 +1,32 @@
+{
+  "code": {
+    "check.py": "5cca2b583cb25ffcab131936740d18c9e2b1e83260d785b9171a0bcc4ee8cf5c",
+    "check_append.py": "e8d21d6c46d10aa688df87717999a6d62ea7dc78851e6766d9fa2573536096e0",
+    "oracle.py": "e59430256e2ffbabe19b5c4bc5d5487f8d243e249b9336517eccc213b4c96cfc",
+    "proof_search.py": "2d0123280e6bb2c8ff63cbdaefda104a30810bbfdb0ea5522db251a8163ba5b7",
+    "reduction.py": "34bf3a0069659603b1fb5b1a73be1efa4fa774c1a815c9abd96a2a0f9b12e2e1",
+    "revision_case.py": "8a1c8d22dbe3a073b4ee7ab71dd9f9788f27d6f31a46d0acf4d5e7c20498285e"
+  },
+  "tests": {
+    "appended": 10823,
+    "bit_layouts": 4,
+    "bit_starts": 390864,
+    "clause_sets": 6128,
+    "comparisons": 148225,
+    "final_rows": 19891,
+    "grid_offsets": 5050,
+    "guard_shifts": 153825,
+    "new_distinct": 10,
+    "new_length": 3178855,
+    "old_length": 3168032,
+    "old_rows": 19800,
+    "overlap_oracles": 33780,
+    "raw_no": 4,
+    "raw_nodes": 683,
+    "raw_starts": 38738,
+    "raw_yes": 8,
+    "row_cap": 20066,
+    "tables": 472,
+    "witnesses": 504
+  }
+}

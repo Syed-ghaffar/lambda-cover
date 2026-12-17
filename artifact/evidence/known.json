@@ -1,0 +1,13 @@
+{
+  "choices": 3038,
+  "clauses": 3618,
+  "fresh": 10,
+  "lower_calls": 1,
+  "recovered": [
+    1,
+    1
+  ],
+  "solver_rows": 19886,
+  "suffix_starts": 10664,
+  "upper_calls": 6
+}
