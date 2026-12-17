@@ -2,6 +2,8 @@
 
 **Syed Ahsan Ghaffar** · Independent researcher · Preprint v1.0.0 · 16 December 2026
 
+Zenodo DOI [10.5281/zenodo.25311060](https://doi.org/10.5281/zenodo.25311060)
+
 [Read the paper](paper/lambda-cover.pdf) · [LaTeX source](paper/lambda-cover.tex) · [Exact-cardinality proof](supplement/Exact.lean) · [Verification log](supplement/logs/verify.txt)
 
 A dictionary can reuse each word wherever it occurs. Can a small dictionary cover an entire text when all its words must have the same specified length? The paper shows that the number of distinct words alone is a hard parameter, even on a binary alphabet.
@@ -67,4 +69,8 @@ Syed Ahsan Ghaffar initiated and directed the research project on efficient docu
 
 ## Citation and license
 
-Cite the author, title, version and year in [CITATION.cff](CITATION.cff). The manuscript, figures and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code, formal proofs and test data use the [MIT license](LICENSE).
+Ghaffar, S. A. (2026). *Equal-Length λ-Cover Is W[1]-Hard on Binary Strings* (Version 1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25311060](https://doi.org/10.5281/zenodo.25311060)
+
+[CITATION.cff](CITATION.cff) provides the citation in machine-readable form.
+
+The manuscript, figures and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code, formal proofs and test data use the [MIT license](LICENSE).

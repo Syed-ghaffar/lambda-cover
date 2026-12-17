@@ -17,6 +17,7 @@ preferred-citation:
       email: syed.ghaffar@opsbreak.com
   year: 2026
   version: "1.0.0"
+  doi: "10.5281/zenodo.25311060"
   license: CC-BY-4.0
 keywords:
   - string algorithms
